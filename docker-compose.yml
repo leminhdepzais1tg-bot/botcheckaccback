@@ -1,0 +1,91 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hhm_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: hhm_user
+      POSTGRES_PASSWORD: STRONG_PASSWORD_HERE
+      POSTGRES_DB: hong_hai_media
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - hhm_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hhm_user -d hong_hai_media"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: hhm_redis
+    restart: always
+    command: redis-server --requirepass STRONG_REDIS_PASSWORD --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - hhm_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "STRONG_REDIS_PASSWORD", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hhm_backend
+    restart: always
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+    networks:
+      - hhm_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hhm_frontend
+    restart: always
+    env_file: .env
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - hhm_network
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: hhm_nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/certbot/conf:/etc/letsencrypt:ro
+      - ./docker/certbot/www:/var/www/certbot:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - hhm_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  hhm_network:
+    driver: bridge
