@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HỒNG HẢI MEDIA — Digital Commerce Platform</title>
+  <style>
+    :root {
+      --bg: #060913;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --grad: linear-gradient(135deg, #1d4ed8 0%, #06b6d4 52%, #7c3aed 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(6, 9, 19, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 64px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
+    .logo-box {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--grad);
+      display: grid; place-items: center; color: #fff; font-size: 15px;
+    }
+    .search-box { flex: 1; min-width: 180px; max-width: 380px; }
+    .search-box input {
+      width: 100%; padding: 9px 14px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9); color: var(--text); font-size: 14px;
+    }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: transparent; color: var(--text);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--grad); border: none; color: #fff; }
+
+    .cat-bar {
+      display: flex; gap: 18px; overflow-x: auto; padding: 10px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.12); font-size: 13px; color: var(--muted);
+    }
+    .cat-bar a:hover { color: var(--cyan); white-space: nowrap; }
+    .cat-bar a { white-space: nowrap; }
+
+    .hero {
+      margin-top: 24px; padding: 28px; border-radius: 20px;
+      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), transparent 55%), var(--card);
+      border: 1px solid var(--border);
+    }
+    .hero h1 { font-size: clamp(24px, 5vw, 40px); font-weight: 800; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 640px; font-size: 14px; margin-bottom: 18px; }
+
+    .section { margin-top: 32px; }
+    .section-title { font-size: 19px; font-weight: 700; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .price { color: var(--cyan); font-weight: 800; font-size: 15px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    footer {
+      margin-top: 44px; padding: 24px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav-row">
+        <a href="#" class="brand">
+          <span class="logo-box">HH</span>
+          <span>HỒNG HẢI MEDIA</span>
+        </a>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Tìm tài khoản số, dịch vụ media..." />
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" onclick="alert('Vui lòng chạy Backend NestJS + PostgreSQL để đăng nhập thực tế.')">Đăng nhập</button>
+          <button class="btn btn-primary" type="button" onclick="alert('Vui lòng chạy Backend NestJS + PostgreSQL để đăng ký thực tế.')">Đăng ký</button>
+        </div>
+      </div>
+      <nav class="cat-bar">
+        <a href="#products">Tài khoản số</a>
+        <a href="#products">Dịch vụ media</a>
+        <a href="#products">Dịch vụ thiết kế</a>
+        <a href="#products">Dịch vụ kỹ thuật số</a>
+        <a href="#products">Gói thành viên</a>
+        <a href="#products">Sản phẩm đặc biệt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>HỒNG HẢI MEDIA — Nền Tảng Thương Mại & Dịch Vụ Số</h1>
+      <p>
+        Hệ thống quản lý tài khoản, ví điện tử nội bộ có sổ cái (Ledger), đơn hàng và phân quyền RBAC.
+        Bản HTML này dùng để xem bố cục giao diện; dữ liệu giao dịch thật được phục vụ qua API Backend.
+      </p>
+      <a href="#products" class="btn btn-primary">Xem danh mục dịch vụ</a>
+    </section>
+
+    <section id="products" class="section">
+      <h2 class="section-title">Danh mục nổi bật</h2>
+      <div class="grid" id="productList">
+        <article class="card" data-name="tài khoản số bản quyền">
+          <strong>Tài khoản số & Bản quyền</strong>
+          <p class="muted">Quản lý tồn kho, thời gian xử lý và chính sách bảo hành rõ ràng.</p>
+          <span class="price">Liên hệ / Cấu hình tại Admin</span>
+        </article>
+        <article class="card" data-name="dịch vụ media truyền thông">
+          <strong>Dịch vụ Media & Truyền thông</strong>
+          <p class="muted">Theo dõi trạng thái đơn hàng từ lúc thanh toán đến khi hoàn thành.</p>
+          <span class="price">Theo gói dịch vụ</span>
+        </article>
+        <article class="card" data-name="dịch vụ thiết kế kỹ thuật số">
+          <strong>Dịch vụ Thiết kế & Kỹ thuật số</strong>
+          <p class="muted">Hỗ trợ mã giảm giá, chiết khấu cấp bậc thành viên và ticket hỗ trợ.</p>
+          <span class="price">Cập nhật theo bảng giá</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 HỒNG HẢI MEDIA — Giao diện xem trước HTML.</div>
+  </footer>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('#productList .card'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const text = card.dataset.name.toLowerCase();
+        card.style.display = !q || text.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
