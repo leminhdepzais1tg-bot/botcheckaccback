@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f8fafc;
+    --bg-surface: rgba(255, 255, 255, 0.78);
+    --text-primary: #090d16;
+    --text-secondary: #475569;
+    --border-glass: rgba(15, 23, 42, 0.1);
+  }
+
+  .dark {
+    --bg-canvas: #060913;
+    --bg-surface: rgba(13, 20, 38, 0.72);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-glass: rgba(56, 189, 248, 0.16);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #1d4ed8 0%, #06b6d4 52%, #7c3aed 100%);
+}
+
+.brand-text-gradient {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
