@@ -1,161 +1,934 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<title>CHECK ACC BỊ BACK</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Hồng Hải - Shop Acc Game Uy Tín, Tự Động 24/7</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-secondary: #111827;
+      --card: #151e32;
+      --card-hover: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #facc15;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
 
-<style>
-body{
-    margin:0;
-    height:100vh;
-    background:linear-gradient(135deg,#050a3a,#000);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family:Arial, sans-serif;
-    color:#fff;
-}
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
 
-.box{
-    width:90%;
-    max-width:400px;
-    background:#000;
-    border:3px solid #00ffff;
-    border-radius:15px;
-    padding:25px;
-    text-align:center;
-    box-shadow:0 0 25px #00ffff;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; transition: background 0.25s, color 0.25s; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+    img { max-width: 100%; display: block; }
 
-h1{
-    margin-bottom:20px;
-    color:#00ffff;
-    text-shadow:0 0 15px #00ffff;
-    font-size:28px;
-}
+    /* HEADER */
+    .header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .header { background: rgba(255, 255, 255, 0.92); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 68px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444, #3b82f6);
+      display: grid; place-items: center; color: #fff; font-size: 1.2rem;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.45);
+    }
+    .logo-text span { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      display: grid; place-items: center; transition: 0.2s;
+    }
+    .icon-btn:hover { background: var(--card-hover); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff;
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-outline {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
+    }
+    .btn-outline:hover { background: var(--card-hover); border-color: var(--primary); }
 
-input{
-    width:100%;
-    padding:12px;
-    border-radius:10px;
-    border:none;
-    outline:none;
-    font-size:16px;
-    margin-bottom:15px;
-}
+    /* AUTH BAR */
+    .auth-strip {
+      background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .auth-strip-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .user-pill {
+      display: flex; align-items: center; gap: 12px; font-size: 0.9rem;
+    }
+    .balance-badge {
+      background: rgba(16, 185, 129, 0.15); color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px; border-radius: 999px; font-weight: 700;
+    }
 
-button{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#00ffff;
-    color:#000;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-}
+    /* DRAWER MENU */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 1200;
+      opacity: 0; pointer-events: none; transition: 0.25s;
+    }
+    .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: -360px; width: 340px; max-width: 92vw; height: 100vh;
+      background: var(--bg-secondary); z-index: 1300; transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; border-left: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .drawer.active { right: 0; }
+    .drawer-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .drawer-group-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; }
+    .drawer-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border); margin-bottom: 8px; transition: 0.2s;
+    }
+    .drawer-item:hover { border-color: var(--primary); transform: translateX(3px); }
+    .drawer-item i { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(59, 130, 246, 0.15); color: var(--primary); }
+    .drawer-item-text strong { display: block; font-size: 0.92rem; }
+    .drawer-item-text span { font-size: 0.78rem; color: var(--text-muted); }
 
-button:hover{
-    background:#00cccc;
-}
+    /* HERO BANNER */
+    .hero { margin: 18px 0 28px; }
+    .hero-banner {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(125deg, #1d4ed8 0%, #312e81 45%, #7c3aed 100%);
+      padding: 40px 28px; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.15);
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+    }
+    .hero-banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.25), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(250, 204, 21, 0.18); color: #fde047; font-weight: 700; font-size: 0.8rem; margin-bottom: 14px;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; line-height: 1.1; color: #fff; margin-bottom: 12px; }
+    .hero h1 span { color: #fde047; }
+    .hero p { color: #e2e8f0; font-size: 1rem; margin-bottom: 22px; max-width: 560px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; position: relative; z-index: 1;
+    }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; color: #fff;
+    }
+    .stat-card strong { font-size: 1.5rem; color: #fde047; display: block; }
+    .stat-card span { font-size: 0.82rem; color: #cbd5e1; }
 
-#result{
-    margin-top:18px;
-    font-weight:bold;
-    font-size:16px;
-}
+    /* SECTION */
+    .section { margin-bottom: 36px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .section-title {
+      display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; text-transform: uppercase;
+    }
+    .section-title i { color: var(--accent); }
+    .see-all { color: var(--primary); font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
 
-/* Nút liên hệ ADM */
-.contact-btn{
-    position:fixed;
-    bottom:15px;
-    right:15px;
-    background:#00ffff;
-    color:#000;
-    padding:12px 16px;
-    border-radius:30px;
-    font-weight:bold;
-    text-decoration:none;
-    box-shadow:0 0 15px #00ffff;
-    z-index:999;
-}
-</style>
+    /* FEATURED CATEGORIES (6 icons like video) */
+    .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .cat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 10px; text-align: center; transition: 0.25s;
+    }
+    .cat-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 10px 25px rgba(59,130,246,0.2); }
+    .cat-icon {
+      width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 16px;
+      display: grid; place-items: center; font-size: 1.6rem; color: #fff;
+    }
+    .cat-card h3 { font-size: 0.82rem; font-weight: 800; line-height: 1.3; }
+
+    /* TRUST GALLERY */
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .trust-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .trust-avatar { display: flex; align-items: center; gap: 10px; }
+    .trust-avatar .av {
+      width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+    }
+    .trust-stars { color: var(--accent); font-size: 0.8rem; }
+    .trust-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* SMART FILTER BAR */
+    .filter-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    .filter-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; align-items: end;
+    }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .form-control {
+      width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); padding: 0 12px; font-size: 0.9rem;
+    }
+    .form-control:focus { border-color: var(--primary); outline: none; }
+    .sort-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .sort-pill {
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); transition: 0.2s;
+    }
+    .sort-pill.active, .sort-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* PRODUCT GRID */
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; transition: 0.25s; position: relative;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: var(--shadow); }
+    .product-thumb {
+      height: 155px; position: relative; padding: 14px; display: flex; flex-direction: column;
+      justify-content: space-between; color: #fff;
+    }
+    .flash-badge {
+      align-self: flex-start; background: rgba(239, 68, 68, 0.92); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .discount-badge {
+      position: absolute; top: 12px; right: 12px; background: var(--accent); color: #0f172a;
+      font-weight: 900; font-size: 0.75rem; padding: 4px 8px; border-radius: 8px;
+    }
+    .thumb-title { font-weight: 900; font-size: 1.08rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .product-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .product-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .product-name { font-weight: 800; font-size: 0.98rem; }
+    .product-prices { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+    .price-now { font-size: 1.15rem; font-weight: 900; color: var(--accent); }
+    .price-old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; }
+    .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    /* LUCKY WHEEL */
+    .wheel-section {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 1px solid rgba(250, 204, 21, 0.25); border-radius: 20px; padding: 28px;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center;
+    }
+    .wheel-wrap { position: relative; width: 280px; height: 280px; margin: 0 auto; }
+    .wheel-pointer {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent;
+      border-top: 26px solid #fde047; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.5));
+    }
+    .wheel-disc {
+      width: 100%; height: 100%; border-radius: 50%; border: 8px solid #fde047;
+      background: conic-gradient(
+        #ef4444 0deg 60deg,
+        #3b82f6 60deg 120deg,
+        #10b981 120deg 180deg,
+        #f59e0b 180deg 240deg,
+        #8b5cf6 240deg 300deg,
+        #ec4899 300deg 360deg
+      );
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      position: relative; box-shadow: 0 0 30px rgba(250, 204, 21, 0.25);
+    }
+    .wheel-center {
+      position: absolute; inset: 0; margin: auto; width: 70px; height: 70px; border-radius: 50%;
+      background: #0f172a; border: 4px solid #fde047; color: #fde047; font-weight: 900;
+      display: grid; place-items: center; font-size: 0.85rem; z-index: 3;
+    }
+
+    /* GUIDES / BLOG */
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .blog-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px; transition: 0.2s;
+    }
+    .blog-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+    .blog-tag { font-size: 0.72rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .blog-card h3 { font-size: 1rem; font-weight: 800; }
+    .blog-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* NOTICE */
+    .notice-box {
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 32px;
+    }
+    .notice-box h4 { color: #fbbf24; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .notice-box ul { padding-left: 20px; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* FOOTER */
+    .footer {
+      background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 40px 0 24px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 24px; margin-bottom: 24px; }
+    .footer h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 12px; color: var(--accent); text-transform: uppercase; }
+    .footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-muted); }
+    .footer ul a:hover { color: var(--primary); }
+    .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 1500;
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal-overlay.active { display: grid; }
+    .modal {
+      background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 24px; position: relative;
+      box-shadow: var(--shadow);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--card); color: var(--text); display: grid; place-items: center;
+    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 16px; }
+    .tab-btn { padding: 10px; border-radius: 9px; font-weight: 700; background: transparent; color: var(--text-muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    /* FLOATING WIDGETS */
+    .fab-stack {
+      position: fixed; right: 16px; bottom: 18px; z-index: 900; display: flex; flex-direction: column; gap: 10px;
+    }
+    .fab {
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      color: #fff; font-size: 1.2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.35); transition: 0.2s;
+    }
+    .fab:hover { transform: scale(1.08); }
+    .fab-mess { background: #0084ff; }
+    .fab-zalo { background: #0068ff; font-weight: 900; font-size: 0.72rem; }
+    .fab-top { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #0f172a; color: #fff; border: 1px solid var(--primary);
+      padding: 12px 20px; border-radius: 12px; font-weight: 600; z-index: 2000;
+      opacity: 0; transition: 0.3s; box-shadow: var(--shadow);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-banner, .wheel-section { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .trust-grid, .footer-grid { grid-template-columns: 1fr; }
+      .filter-grid { grid-template-columns: 1fr; }
+      .product-actions { grid-template-columns: 1fr; }
+      .header-inner { height: 60px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="box">
-    <h1>CHECK ACC BỊ BACK</h1>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-badge"><i class="fa-solid fa-crown"></i></div>
+        <div class="logo-text">SHOP <span>HỒNG HẢI</span></div>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Chuyển chế độ Sáng/Tối"><i class="fa-solid fa-sun"></i></button>
+        <button class="btn-primary" onclick="openTopupModal()"><i class="fa-solid fa-wallet"></i> Nạp Tiền</button>
+        <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
 
-    <input type="text" id="acc" placeholder="Nhập tên acc bị back">
+  <!-- AUTH STRIP -->
+  <div class="auth-strip">
+    <div class="container auth-strip-inner">
+      <div id="authArea" class="user-pill">
+        <button class="btn-outline" onclick="openAuthModal('login')"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập / Đăng ký</button>
+        <span style="font-size:0.84rem;color:var(--text-muted)">Đăng nhập để nhận ID thành viên & mua acc tự động 24/7</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-outline" onclick="scrollToSection('luckyWheel')"><i class="fa-solid fa-dharmachakra"></i> Vòng quay KC</button>
+        <button class="btn-outline" onclick="openHistoryModal()"><i class="fa-solid fa-clock-rotate-left"></i> Tài khoản đã mua (<span id="boughtCount">0</span>)</button>
+      </div>
+    </div>
+  </div>
 
-    <button onclick="checkAcc()">CHECK</button>
+  <!-- SLIDE DRAWER MENU -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="logo"><div class="logo-badge"><i class="fa-solid fa-crown"></i></div><div class="logo-text">HỒNG <span>HẢI</span></div></div>
+      <button class="icon-btn" onclick="toggleDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-group-title">Mua Tài Khoản</div>
+        <a href="#catalog" class="drawer-item" onclick="toggleDrawer(false);setCategory('all')"><i class="fa-solid fa-gamepad"></i><div class="drawer-item-text"><strong>Kho Acc Tổng Hợp</strong><span>Free Fire, Liên Quân, Blox Fruits...</span></div></a>
+        <a href="#luckyWheel" class="drawer-item" onclick="toggleDrawer(false)"><i class="fa-solid fa-gem"></i><div class="drawer-item-text"><strong>Vòng quay KC</strong><span>Thử vận may Kim Cương Free Fire</span></div></a>
+      </div>
+      <div>
+        <div class="drawer-group-title">Menu Giao Dịch</div>
+        <a href="javascript:void(0)" class="drawer-item" onclick="toggleDrawer(false);openTopupModal('atm')"><i class="fa-solid fa-building-columns"></i><div class="drawer-item-text"><strong>Nạp tiền từ ATM</strong><span>Chuyển khoản ngân hàng tự động 24/7</span></div></a>
+        <a href="javascript:void(0)" class="drawer-item" onclick="toggleDrawer(false);openTopupModal('card')"><i class="fa-solid fa-credit-card"></i><div class="drawer-item-text"><strong>Nạp thẻ tự động</strong><span>Viettel, MobiFone, VinaPhone, Garena</span></div></a>
+        <a href="javascript:void(0)" class="drawer-item" onclick="toggleDrawer(false);openHistoryModal()"><i class="fa-solid fa-bag-shopping"></i><div class="drawer-item-text"><strong>Tài khoản đã mua</strong><span>Xem thông tin acc & mật khẩu ngay</span></div></a>
+      </div>
+      <div>
+        <div class="drawer-group-title">Hỗ Trợ</div>
+        <a href="#guides" class="drawer-item" onclick="toggleDrawer(false)"><i class="fa-solid fa-book-open"></i><div class="drawer-item-text"><strong>Góc cộng đồng & Bảo mật</strong><span>Hướng dẫn đổi mail, lấy lại acc</span></div></a>
+      </div>
+    </div>
+  </aside>
 
-    <div id="result"></div>
-</div>
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-banner">
+        <div style="position:relative;z-index:1">
+          <div class="hero-badge"><i class="fa-solid fa-bolt"></i> HỆ THỐNG GIAO DỊCH TỰ ĐỘNG 24/7 • SINCE 2017</div>
+          <h1>SHOP <span>HỒNG HẢI</span><br />UY TÍN - GIÁ RẺ</h1>
+          <p>Kho tài khoản game Free Fire, Liên Quân, Blox Fruits, TFT, PUBG Mobile & Valorant minh bạch hình ảnh, giao dịch tự động trong 3 giây, hỗ trợ đổi thông tin bảo mật trọn đời.</p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn-primary" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-fire"></i> Khám phá kho nick</a>
+            <button class="btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25)" onclick="openTopupModal('atm')"><i class="fa-solid fa-qrcode"></i> Nạp ATM tự động</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>350K+</strong><span>Khách hàng tin tưởng</span></div>
+          <div class="stat-card"><strong>12.480+</strong><span>Tài khoản sẵn sàng</span></div>
+          <div class="stat-card"><strong>3 giây</strong><span>Giao acc tự động</span></div>
+          <div class="stat-card"><strong>24/7</strong><span>Hỗ trợ bảo mật Zalo</span></div>
+        </div>
+      </div>
+    </section>
 
-<a class="contact-btn"
-   href="https://www.facebook.com/share/1Mc4ZEGDU6/"
-   target="_blank">
-   Liên hệ hỗ trợ ADM
-</a>
+    <!-- FEATURED CATEGORIES -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-star"></i> Danh Mục Nổi Bật</h2>
+      </div>
+      <div class="cat-grid">
+        <a href="#catalog" class="cat-card" onclick="setCategory('all')">
+          <div class="cat-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <h3>THU ACC THANH LÝ ALL</h3>
+        </a>
+        <a href="#catalog" class="cat-card" onclick="setCategory('lienquan')">
+          <div class="cat-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>ACC LIÊN QUÂN SALE</h3>
+        </a>
+        <a href="#catalog" class="cat-card" onclick="setCategory('bloxfruits')">
+          <div class="cat-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"><i class="fa-solid fa-skull-crossbones"></i></div>
+          <h3>ACC BLOX FRUITS GIÁ RẺ</h3>
+        </a>
+        <a href="#catalog" class="cat-card" onclick="setCategory('freefire')">
+          <div class="cat-icon" style="background:linear-gradient(135deg,#ef4444,#b91c1c)"><i class="fa-solid fa-crosshairs"></i></div>
+          <h3>ACC FREE FIRE GIÁ RẺ</h3>
+        </a>
+        <a href="#catalog" class="cat-card" onclick="setCategory('other')">
+          <div class="cat-icon" style="background:linear-gradient(135deg,#10b981,#047857)"><i class="fa-solid fa-chess-knight"></i></div>
+          <h3>ACC TFT ĐTCL GIÁ RẺ</h3>
+        </a>
+        <a href="#catalog" class="cat-card" onclick="setCategory('random')">
+          <div class="cat-icon" style="background:linear-gradient(135deg,#ec4899,#be185d)"><i class="fa-solid fa-gift"></i></div>
+          <h3>TÚI MÙ LIÊN QUÂN 2K</h3>
+        </a>
+      </div>
+    </section>
 
-<script>
-// Lưu trạng thái check theo acc
-let accData = {};
+    <!-- TRUST GALLERY -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-award"></i> Hình Ảnh & Đánh Giá Tại Shop Hồng Hải</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-avatar"><div class="av">MN</div><div><strong>Minh Nhật (Hà Nội)</strong><div class="trust-stars">★★★★★</div></div></div>
+          <p>"Mua acc Free Fire tự chọn ở Shop Hồng Hải nhận acc sau 2 giây, trắng thông tin đổi mail cực nhanh!"</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-avatar"><div class="av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TH</div><div><strong>Tuấn Hoàng (TP.HCM)</strong><div class="trust-stars">★★★★★</div></div></div>
+          <p>"Nạp ATM tự động đúng cú pháp cộng tiền ngay, quay vòng quay KC trúng 2.000 kim cương quá phê."</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-avatar"><div class="av" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6)">KL</div><div><strong>Khánh Linh (Đà Nẵng)</strong><div class="trust-stars">★★★★★</div></div></div>
+          <p>"Thử vận may túi mù Liên Quân 39k mà nổ acc SSS, admin tư vấn đổi mật khẩu rất nhiệt tình."</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-avatar"><div class="av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">ĐA</div><div><strong>Đức Anh (Hải Phòng)</strong><div class="trust-stars">★★★★★</div></div></div>
+          <p>"Giao diện Shop Hồng Hải siêu mượt, lọc giá thông minh tìm acc Blox Fruits rất dễ."</p>
+        </div>
+      </div>
+    </section>
 
-// Danh sách nhiều kết quả
-const results = [
-    {text:"ACC 95% KHÔNG bị back - 5% bị back (An toàn cao)", color:"lime"},
-    {text:"ACC 85% KHÔNG bị back - 15% bị back (An toàn)", color:"lime"},
-    {text:"ACC 70% KHÔNG bị back - 30% bị back (Nguy cơ trung bình)", color:"yellow"},
-    {text:"ACC 55% KHÔNG bị back - 45% bị back (Cảnh báo)", color:"orange"},
-    {text:"ACC 40% KHÔNG bị back - 60% bị back (Nguy cơ cao)", color:"red"}
-];
+    <!-- SMART FILTER + CATALOG -->
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-store"></i> Kho Tài Khoản Thông Minh</h2>
+        <span id="resultCount" style="font-size:0.9rem;color:var(--text-muted)">Hiển thị 0 sản phẩm</span>
+      </div>
 
-function checkAcc(){
-    let acc = document.getElementById("acc").value.trim();
-    let resultBox = document.getElementById("result");
+      <div class="filter-box">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label>Tìm kiếm theo mã acc, game hoặc mô tả</label>
+            <input type="text" id="searchInput" class="form-control" placeholder="VD: Free Fire, Liên Quân, Blox Fruits, #0945..." />
+          </div>
+          <div class="form-group">
+            <label>Danh mục game</label>
+            <select id="categoryFilter" class="form-control">
+              <option value="all">Tất cả danh mục</option>
+              <option value="freefire">Free Fire</option>
+              <option value="lienquan">Liên Quân Mobile</option>
+              <option value="bloxfruits">Blox Fruits</option>
+              <option value="random">Túi Mù & Thử Vận May</option>
+              <option value="other">TFT / PUBG / Valorant</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Giá từ (đ)</label>
+            <input type="number" id="minPrice" class="form-control" placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>Giá đến (đ)</label>
+            <input type="number" id="maxPrice" class="form-control" placeholder="1000000" />
+          </div>
+          <button class="btn-primary" style="height:42px" onclick="renderProducts()"><i class="fa-solid fa-filter"></i> Áp dụng</button>
+        </div>
+        <div class="sort-pills">
+          <button class="sort-pill active" data-sort="random" onclick="setSort('random', this)">Ngẫu nhiên</button>
+          <button class="sort-pill" data-sort="asc" onclick="setSort('asc', this)">Giá thấp đến cao</button>
+          <button class="sort-pill" data-sort="desc" onclick="setSort('desc', this)">Giá cao đến thấp</button>
+          <button class="sort-pill" data-sort="newest" onclick="setSort('newest', this)">Mới nhất</button>
+        </div>
+      </div>
 
-    if(acc === ""){
-        resultBox.style.color = "red";
-        resultBox.innerText = "Vui lòng nhập tên acc!";
-        return;
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- LUCKY WHEEL -->
+    <section class="section" id="luckyWheel">
+      <div class="wheel-section">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <div class="wheel-disc" id="wheelDisc"></div>
+          <button class="wheel-center" onclick="spinWheel()">QUAY<br/>9K</button>
+        </div>
+        <div>
+          <span class="hero-badge"><i class="fa-solid fa-gem"></i> MINIGAME FREE FIRE HOT NHẤT</span>
+          <h2 style="font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:10px">Vòng Quay Kim Cương Hồng Hải</h2>
+          <p style="color:#cbd5e1;margin-bottom:18px">Mỗi lượt quay chỉ <strong>9.000đ</strong> (sử dụng số dư ví). Tỷ lệ trúng thưởng cao: <strong>500 KC, 1.000 KC, 2.500 KC, 5.000 KC, Acc VIP</strong> hoặc <strong>Hoàn 100% tiền</strong>.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <button class="btn-primary" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" onclick="spinWheel()"><i class="fa-solid fa-play"></i> Quay ngay (9.000đ)</button>
+            <div style="color:#fde047;font-weight:700">Kho KC của bạn: <span id="diamondCount">0</span> <i class="fa-solid fa-gem"></i></div>
+          </div>
+          <p id="wheelResult" style="margin-top:14px;font-weight:700;color:#34d399"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDES -->
+    <section class="section" id="guides">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-book-open"></i> Góc Cộng Đồng Shop Hồng Hải</h2>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <span class="blog-tag">Free Fire • Hướng dẫn</span>
+          <h3>Cách lấy lại tài khoản Free Fire bị hack an toàn</h3>
+          <p>Hướng dẫn từng bước khóa phiên đăng nhập lạ, khôi phục qua email gốc và bật xác thực 2 bước 6 số.</p>
+        </div>
+        <div class="blog-card">
+          <span class="blog-tag">Bảo mật • Quan trọng</span>
+          <h3>Cách đổi email xác thực & mật khẩu sau khi mua acc</h3>
+          <p>Lưu ý thời gian chờ bảo vệ 15 ngày và những điều tuyệt đối không nên làm để tránh rủi ro khóa acc.</p>
+        </div>
+        <div class="blog-card">
+          <span class="blog-tag">Kinh nghiệm • Top Shop</span>
+          <h3>Kinh nghiệm chọn mua túi mù & acc tự chọn giá rẻ</h3>
+          <p>So sánh giữa túi mù thử vận may 2k - 39k và acc tự chọn trắng thông tin phù hợp cho từng nhu cầu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICE -->
+    <section class="notice-box">
+      <h4><i class="fa-solid fa-shield-exclamation"></i> Lưu ý quan trọng sau khi mua acc tại Shop Hồng Hải</h4>
+      <ul>
+        <li>Ngay sau khi mua tài khoản, vui lòng <strong>đổi mật khẩu và mail xác thực (email liên kết)</strong> sang email cá nhân của bạn.</li>
+        <li>Trong vòng 15 ngày đầu, không nên nạp tiền lớn vào acc nhằm tránh các vấn đề xác minh bảo mật.</li>
+        <li>Tuyệt đối không cung cấp OTP, mật khẩu email cho bất kỳ ai kể cả người tự xưng nhân viên hỗ trợ.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px"><div class="logo-badge"><i class="fa-solid fa-crown"></i></div><div class="logo-text">SHOP <span>HỒNG HẢI</span></div></div>
+          <p style="font-size:0.88rem;color:var(--text-muted)">Shop Hồng Hải chuyên cung cấp tài khoản Free Fire, Liên Quân, Blox Fruits, TFT, PUBG Mobile & Valorant. UY TÍN - GIÁ RẺ - CHẤT LƯỢNG.</p>
+        </div>
+        <div>
+          <h4>Thông tin chung</h4>
+          <ul>
+            <li><a href="#">Về Shop Hồng Hải</a></li>
+            <li><a href="#">Chính sách bảo mật & đổi trả</a></li>
+            <li><a href="#">Điều khoản sử dụng</a></li>
+            <li><a href="javascript:void(0)" onclick="openTopupModal('atm')">Hướng dẫn nạp ATM tự động</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sản phẩm nổi bật</h4>
+          <ul>
+            <li><a href="#catalog" onclick="setCategory('lienquan')">Nick Liên Quân giá rẻ</a></li>
+            <li><a href="#catalog" onclick="setCategory('freefire')">Nick Free Fire giá rẻ</a></li>
+            <li><a href="#catalog" onclick="setCategory('bloxfruits')">Nick Blox Fruits giá rẻ</a></li>
+            <li><a href="#catalog" onclick="setCategory('other')">Nick PUBG / Valorant / TFT</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hỗ trợ khách hàng</h4>
+          <ul>
+            <li><i class="fa-solid fa-phone" style="color:var(--primary)"></i> Hotline / Zalo: <strong>0365.818.471</strong></li>
+            <li><i class="fa-solid fa-clock" style="color:var(--success)"></i> Giờ làm việc: 9h00 - 23h30 hàng ngày</li>
+            <li><i class="fa-solid fa-location-dot" style="color:var(--danger)"></i> Hà Nội, Việt Nam</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Shop Hồng Hải (HongHaiShop.com). All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="fab-stack">
+    <a href="javascript:void(0)" class="fab fab-mess" onclick="showToast('Đang mở kênh Messenger hỗ trợ Shop Hồng Hải...')"><i class="fa-brands fa-facebook-messenger"></i></a>
+    <a href="javascript:void(0)" class="fab fab-zalo" onclick="showToast('Zalo hỗ trợ Shop Hồng Hải: 0365.818.471')">Zalo</a>
+    <button class="fab fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('authModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="text-align:center;font-weight:900;margin-bottom:4px">SHOP HỒNG HẢI MEMBER</h3>
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-bottom:16px">Đăng nhập để nạp tiền, mua acc & lưu lịch sử</p>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Đăng ký</button>
+      </div>
+      <form onsubmit="handleAuth(event)">
+        <div class="form-group" style="margin-bottom:12px">
+          <label>Tên đăng nhập</label>
+          <input type="text" id="authUser" class="form-control" placeholder="Ví dụ: honghai2026" required />
+        </div>
+        <div class="form-group" style="margin-bottom:16px">
+          <label>Mật khẩu</label>
+          <input type="password" id="authPass" class="form-control" placeholder="Tối thiểu 6 ký tự" minlength="6" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;height:44px" id="authSubmitBtn">Đăng nhập ngay</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOPUP MODAL -->
+  <div class="modal-overlay" id="topupModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('topupModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="font-weight:900;margin-bottom:14px"><i class="fa-solid fa-wallet" style="color:var(--accent)"></i> Nạp Tiền Tự Động 24/7</h3>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabAtm" onclick="switchTopupTab('atm')">Chuyển khoản ATM</button>
+        <button class="tab-btn" id="tabCard" onclick="switchTopupTab('card')">Nạp thẻ cào</button>
+      </div>
+      <div id="topupAtm">
+        <div style="background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;font-size:0.9rem">
+          <p>Ngân hàng: <strong>MB Bank / BIDV</strong></p>
+          <p>Chủ TK: <strong>SHOP HỒNG HẢI</strong></p>
+          <p>Số TK: <strong>0365818471</strong></p>
+          <p>Nội dung CK: <strong style="color:var(--accent)" id="transferSyntax">HH_NAP_GUEST</strong></p>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="demoTopup(100000)"><i class="fa-solid fa-bolt"></i> Mô phỏng cộng 100.000đ ngay</button>
+      </div>
+      <form id="topupCard" style="display:none" onsubmit="handleCardTopup(event)">
+        <div class="form-group" style="margin-bottom:10px">
+          <label>Nhà mạng</label>
+          <select class="form-control"><option>Viettel</option><option>MobiFone</option><option>VinaPhone</option><option>Garena</option></select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px">
+          <label>Mệnh giá</label>
+          <select id="cardValue" class="form-control"><option value="20000">20.000đ</option><option value="50000">50.000đ</option><option value="100000">100.000đ</option><option value="200000">200.000đ</option></select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px"><label>Serial</label><input class="form-control" required placeholder="Nhập số serial" /></div>
+        <div class="form-group" style="margin-bottom:14px"><label>Mã thẻ</label><input class="form-control" required placeholder="Nhập mã thẻ" /></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Nạp thẻ ngay</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('historyModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h3 style="font-weight:900;margin-bottom:14px"><i class="fa-solid fa-bag-shopping" style="color:var(--primary)"></i> Tài Khoản Đã Mua</h3>
+      <div id="historyList" style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "#094569", name: "Nick Free Fire Tự Chọn VIP #1", cat: "freefire", price: 150000, old: 300000, stock: 1615, grad: "linear-gradient(135deg,#ef4444,#991b1b)", tag: "Trắng thông tin" },
+      { id: "#094558", name: "Thử Vận May Free Fire 2K", cat: "random", price: 2000, old: 10000, stock: 1215, grad: "linear-gradient(135deg,#f59e0b,#b45309)", tag: "Siêu hời" },
+      { id: "#094628", name: "Túi Mù Free Fire 39K", cat: "random", price: 39000, old: 79000, stock: 430, grad: "linear-gradient(135deg,#ec4899,#9d174d)", tag: "Nổ skin súng" },
+      { id: "#094549", name: "Thử Vận May Liên Quân 50K", cat: "lienquan", price: 50000, old: 100000, stock: 88, grad: "linear-gradient(135deg,#3b82f6,#1e3a8a)", tag: "Flash Sale" },
+      { id: "#094547", name: "Nick Liên Quân Trắng Thông Tin", cat: "lienquan", price: 199000, old: 350000, stock: 124, grad: "linear-gradient(135deg,#0ea5e9,#1d4ed8)", tag: "Nhiều skin SSS" },
+      { id: "#094531", name: "Acc Blox Fruits Max Level 2550", cat: "bloxfruits", price: 89000, old: 160000, stock: 661, grad: "linear-gradient(135deg,#8b5cf6,#4c1d95)", tag: "Có trái Mythical" },
+      { id: "#094519", name: "Acc TFT Đấu Trường Chân Lý", cat: "other", price: 75000, old: 140000, stock: 25, grad: "linear-gradient(135deg,#10b981,#065f46)", tag: "Linh thú hiếm" },
+      { id: "#094502", name: "Nick PUBG Mobile Giá Rẻ", cat: "other", price: 120000, old: 250000, stock: 117, grad: "linear-gradient(135deg,#6366f1,#312e81)", tag: "Súng nâng cấp" }
+    ];
+
+    let state = JSON.parse(localStorage.getItem("honghai_shop_state")) || {
+      user: null,
+      balance: 250000,
+      diamonds: 0,
+      bought: [],
+      sort: "random"
+    };
+    let wheelDeg = 0;
+
+    function saveState() {
+      localStorage.setItem("honghai_shop_state", JSON.stringify(state));
+      updateUI();
     }
 
-    // Hiện đang kiểm tra
-    resultBox.style.color = "#00ff00";
-    resultBox.innerText = "Đang kiểm tra acc " + acc + ", vui lòng đợi 15s...";
+    function fmt(n) { return n.toLocaleString("vi-VN") + " đ"; }
 
-    // Nếu acc chưa tồn tại thì tạo
-    if(!accData[acc]){
-        accData[acc] = {
-            index: Math.floor(Math.random() * results.length),
-            count: 0,
-            limit: Math.floor(Math.random() * 2) + 2 // 2–3 lần
-        };
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    setTimeout(function(){
-        let data = accData[acc];
-        let res = results[data.index];
+    function updateUI() {
+      document.getElementById("boughtCount").textContent = state.bought.length;
+      document.getElementById("diamondCount").textContent = state.diamonds.toLocaleString("vi-VN");
+      const authArea = document.getElementById("authArea");
+      if (state.user) {
+        authArea.innerHTML = `
+          <span>Xin chào, <strong>${state.user}</strong> (ID: #HH1088)</span>
+          <span class="balance-badge"><i class="fa-solid fa-coins"></i> ${fmt(state.balance)}</span>
+          <button class="btn-outline" style="padding:5px 10px;font-size:0.8rem" onclick="logout()">Đăng xuất</button>
+        `;
+        document.getElementById("transferSyntax").textContent = "HH_NAP_" + state.user.toUpperCase();
+      } else {
+        authArea.innerHTML = `
+          <button class="btn-outline" onclick="openAuthModal('login')"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập / Đăng ký</button>
+          <span style="font-size:0.84rem;color:var(--text-muted)">Đăng nhập để nhận ID thành viên & mua acc tự động 24/7</span>
+        `;
+      }
+    }
 
-        resultBox.style.color = res.color;
-        resultBox.innerText = res.text;
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const min = Number(document.getElementById("minPrice").value) || 0;
+      const max = Number(document.getElementById("maxPrice").value) || Infinity;
 
-        data.count++;
+      let list = PRODUCTS.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q);
+        const matchC = cat === "all" || p.cat === cat;
+        const matchP = p.price >= min && p.price <= max;
+        return matchQ && matchC && matchP;
+      });
 
-        // Nếu đủ 2–3 lần thì đổi kết quả
-        if(data.count >= data.limit){
-            data.index = Math.floor(Math.random() * results.length);
-            data.count = 0;
-            data.limit = Math.floor(Math.random() * 2) + 2;
-        }
-    }, 15000);
-}
-</script>
+      if (state.sort === "asc") list.sort((a,b) => a.price - b.price);
+      else if (state.sort === "desc") list.sort((a,b) => b.price - a.price);
+      else if (state.sort === "newest") list.sort((a,b) => b.id.localeCompare(a.id));
 
+      document.getElementById("resultCount").textContent = `Hiển thị ${list.length} sản phẩm`;
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = list.map(p => {
+        const pct = Math.round((1 - p.price / p.old) * 100);
+        return `
+          <div class="product-card">
+            <div class="product-thumb" style="background:${p.grad}">
+              <span class="flash-badge"><i class="fa-solid fa-bolt"></i> FLASH SALE</span>
+              <span class="discount-badge">-${pct}%</span>
+              <div class="thumb-title">${p.tag}</div>
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Mã: ${p.id}</span><span>Còn: ${p.stock}</span></div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-prices">
+                <span class="price-now">${fmt(p.price)}</span>
+                <span class="price-old">${fmt(p.old)}</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-outline" style="justify-content:center;padding:8px" onclick="showToast('Đang xem chi tiết mã ${p.id}')">Chi tiết</button>
+                <button class="btn-primary" style="justify-content:center;padding:8px" onclick="buyProduct('${p.id}')">Mua ngay</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      document.getElementById("categoryFilter").value = cat;
+      renderProducts();
+    }
+
+    function setSort(sort, el) {
+      state.sort = sort;
+      document.querySelectorAll(".sort-pill").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderProducts();
+    }
+
+    function buyProduct(id) {
+      if (!state.user) { openAuthModal("login"); showToast("Vui lòng đăng nhập trước khi mua acc!"); return; }
+      const p = PRODUCTS.find(x => x.id === id);
+      if (state.balance < p.price) { openTopupModal("atm"); showToast("Số dư không đủ, vui lòng nạp thêm!"); return; }
+      state.balance -= p.price;
+      const randomPass = "HH" + Math.floor(100000 + Math.random() * 900000);
+      state.bought.unshift({ id: p.id, name: p.name, price: p.price, user: "honghai_" + p.id.replace("#",""), pass: randomPass, time: new Date().toLocaleString("vi-VN") });
+      saveState();
+      showToast(`Mua thành công ${p.id}! Xem tài khoản ở mục "Tài khoản đã mua".`);
+    }
+
+    function spinWheel() {
+      if (!state.user) { openAuthModal("login"); showToast("Vui lòng đăng nhập để quay thưởng!"); return; }
+      if (state.balance < 9000) { openTopupModal("atm"); showToast("Cần ít nhất 9.000đ để quay!"); return; }
+      state.balance -= 9000;
+      const prizes = [
+        { label: "500 Kim Cương", kc: 500 },
+        { label: "1.000 Kim Cương", kc: 1000 },
+        { label: "2.500 Kim Cương", kc: 2500 },
+        { label: "200 Kim Cương", kc: 200 },
+        { label: "5.000 Kim Cương JACKPOT!", kc: 5000 },
+        { label: "300 Kim Cương", kc: 300 }
+      ];
+      const idx = Math.floor(Math.random() * prizes.length);
+      wheelDeg += 1440 + idx * 60;
+      document.getElementById("wheelDisc").style.transform = `rotate(${wheelDeg}deg)`;
+      setTimeout(() => {
+        state.diamonds += prizes[idx].kc;
+        saveState();
+        document.getElementById("wheelResult").textContent = `Chúc mừng bạn trúng: ${prizes[idx].label}!`;
+        showToast(`Trúng ${prizes[idx].label}!`);
+      }, 4100);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("active", open);
+      document.getElementById("drawerOverlay").classList.toggle("active", open);
+    }
+    function openAuthModal(tab) { document.getElementById("authModal").classList.add("active"); switchAuthTab(tab); }
+    function switchAuthTab(tab) {
+      document.getElementById("tabLogin").classList.toggle("active", tab === "login");
+      document.getElementById("tabRegister").classList.toggle("active", tab === "register");
+      document.getElementById("authSubmitBtn").textContent = tab === "login" ? "Đăng nhập ngay" : "Tạo tài khoản mới";
+    }
+    function handleAuth(e) {
+      e.preventDefault();
+      state.user = document.getElementById("authUser").value.trim();
+      saveState();
+      closeModal("authModal");
+      showToast(`Chào mừng ${state.user} đến với Shop Hồng Hải!`);
+    }
+    function logout() { state.user = null; saveState(); showToast("Đã đăng xuất!"); }
+
+    function openTopupModal(tab = "atm") { document.getElementById("topupModal").classList.add("active"); switchTopupTab(tab); }
+    function switchTopupTab(tab) {
+      document.getElementById("tabAtm").classList.toggle("active", tab === "atm");
+      document.getElementById("tabCard").classList.toggle("active", tab === "card");
+      document.getElementById("topupAtm").style.display = tab === "atm" ? "block" : "none";
+      document.getElementById("topupCard").style.display = tab === "card" ? "block" : "none";
+    }
+    function demoTopup(amount) {
+      if (!state.user) state.user = "KhachHang";
+      state.balance += amount;
+      saveState();
+      closeModal("topupModal");
+      showToast(`Đã cộng ${fmt(amount)} vào ví Shop Hồng Hải!`);
+    }
+    function handleCardTopup(e) {
+      e.preventDefault();
+      demoTopup(Number(document.getElementById("cardValue").value));
+    }
+
+    function openHistoryModal() {
+      const box = document.getElementById("historyList");
+      box.innerHTML = state.bought.length
+        ? state.bought.map(b => `
+            <div style="background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border)">
+              <strong>${b.name} (${b.id})</strong>
+              <div style="color:var(--text-muted)">TK: <code>${b.user}</code> | MK: <code>${b.pass}</code></div>
+              <div style="font-size:0.78rem;color:var(--text-muted)">${b.time} • ${fmt(b.price)}</div>
+            </div>`).join("")
+        : `<p style="color:var(--text-muted);text-align:center">Bạn chưa mua tài khoản nào.</p>`;
+      document.getElementById(historyModal").classList.add("active");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+    function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeToggle").innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    updateUI();
+    renderProducts();
+  </script>
 </body>
 </html>
